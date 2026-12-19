@@ -92,8 +92,12 @@ void YAP::readResourceEntry(GameDataStream& stream, Bundle& bundle, int index)
 {
 	stream.seek(bundle.resourceEntries + index * 0x40);
 	ResourceEntry entry;
-	stream >> entry.id;
-	stream >> entry.importsHash;
+	quint64 id = 0;
+	quint64 importsHash = 0;
+	stream >> id;
+	stream >> importsHash;
+	entry.id = static_cast<uint64_t>(id);
+	entry.importsHash = static_cast<uint64_t>(importsHash);
 	for (int i = 0; i < 3; ++i)
 		stream >> entry.uncompressedInfo[i];
 	for (int i = 0; i < 3; ++i)
@@ -265,7 +269,9 @@ void YAP::extractResource(GameDataStream& stream, Bundle& bundle, int index)
 			for (int j = 0; j < entry.importCount; ++j)
 			{
 				ImportEntry importEntry;
-				importStream >> importEntry.id;
+				quint64 importId = 0;
+				importStream >> importId;
+				importEntry.id = static_cast<uint64_t>(importId);
 				importStream >> importEntry.offset;
 				importStream.skip(4);
 				entry.imports.append(importEntry);

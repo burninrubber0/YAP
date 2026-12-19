@@ -235,7 +235,7 @@ void YAP::createResource(QByteArray& data, Bundle& bundle, int index, int memTyp
 		importData.open(QIODeviceBase::WriteOnly);
 		for (int i = 0; i < bundle.entries[index].importCount; ++i)
 		{
-			stream << bundle.entries[index].imports[i].id;
+			stream << static_cast<quint64>(bundle.entries[index].imports[i].id);
 			stream << bundle.entries[index].imports[i].offset;
 			stream << (uint32_t)0;
 		}
@@ -306,8 +306,8 @@ void YAP::outputBundle(GameDataStream& stream, Bundle& bundle, QByteArray data[]
 	stream.seek(bundle.resourceEntries);
 	for (uint32_t i = 0; i < bundle.resourceCount; ++i)
 	{
-		stream << bundle.entries[i].id;
-		stream << bundle.entries[i].importsHash;
+		stream << static_cast<quint64>(bundle.entries[i].id);
+		stream << static_cast<quint64>(bundle.entries[i].importsHash);
 		for (int j = 0; j < 3; ++j)
 			stream << bundle.entries[i].uncompressedInfo[j];
 		for (int j = 0; j < 3; ++j)
