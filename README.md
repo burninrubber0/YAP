@@ -93,6 +93,22 @@ Building has only been tested on Windows with VS 2022, but in theory nothing is 
 
 This also requires Qt 6 to be installed with the appropriate environment variables set. Only Qt 6.6.3 has been tested.
 
+### Linux build
+
+Install the build dependencies first:
+
+* Debian/Ubuntu: `sudo apt install cmake g++ make qt6-base-dev`
+* Arch: `sudo pacman -S cmake base-devel qt6-base`
+
+If the submodules were not cloned, run `git submodule update --init --recursive` from the repository root. Then configure and build:
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
+```
+
+The native executable is written to `YAP/build/YAP`. BPSS can either be pointed at that executable in its settings or use `BPSS_YAP_PATH=/path/to/YAP/build/YAP`.
+
 ## Todo
 In no particular order:
 * Support other bundle variants
