@@ -9,8 +9,12 @@
 #include <QMap>
 #include <QString>
 #include <QStringList>
+#include <algorithm>
+#include <bit>
 #include <cstdint>
+#include <exception>
 #include <string>
+#include <type_traits>
 
 class YAP
 {
