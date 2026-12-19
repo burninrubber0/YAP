@@ -24,19 +24,19 @@ find_package(Qt6 COMPONENTS Core REQUIRED)
 
 # argparse
 add_subdirectory(external/argparse "${CMAKE_CURRENT_BINARY_DIR}/external/argparse" EXCLUDE_FROM_ALL)
-target_include_directories(YAP PRIVATE ${ROOT}\\external\\argparse "${CMAKE_CURRENT_BINARY_DIR}/external/argparse")
+target_include_directories(YAP PRIVATE "${ROOT}/external/argparse" "${CMAKE_CURRENT_BINARY_DIR}/external/argparse")
 
 # GameDataStream
 add_subdirectory(external/GameDataStream "${CMAKE_CURRENT_BINARY_DIR}/external/GameDataStream" EXCLUDE_FROM_ALL)
-target_include_directories(YAP PRIVATE ${ROOT}\\external\\GameDataStream "${CMAKE_CURRENT_BINARY_DIR}/external/GameDataStream")
+target_include_directories(YAP PRIVATE "${ROOT}/external/GameDataStream")
 
 # libdeflate
 add_subdirectory(external/libdeflate "${CMAKE_CURRENT_BINARY_DIR}/external/libdeflate" EXCLUDE_FROM_ALL)
-target_include_directories(YAP PRIVATE ${ROOT}\\external\\libdeflate "${CMAKE_CURRENT_BINARY_DIR}/external/libdeflate")
+target_include_directories(YAP PRIVATE "${ROOT}/external/libdeflate")
 
 # yaml-cpp
 add_subdirectory(external/yaml-cpp "${CMAKE_CURRENT_BINARY_DIR}/external/yaml-cpp" EXCLUDE_FROM_ALL)
-target_include_directories(YAP PRIVATE ${ROOT}\\external\\yaml-cpp "${CMAKE_CURRENT_BINARY_DIR}/external/yaml-cpp")
+target_include_directories(YAP PRIVATE "${ROOT}/external/yaml-cpp")
 
 # YAP includes
 target_include_directories(YAP PRIVATE "${ROOT}/include")
