@@ -1,4 +1,9 @@
 cmake_minimum_required(VERSION 3.14)
+# CMake 4 removed compatibility with cmake_minimum_required(VERSION < 3.5)
+# used by bundled dependencies such as yaml-cpp.
+if(CMAKE_VERSION VERSION_GREATER_EQUAL "4.0")
+	set(CMAKE_POLICY_VERSION_MINIMUM 3.5 CACHE STRING "" FORCE)
+endif()
 project(YAP CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
