@@ -93,6 +93,21 @@ Building has only been tested on Windows with VS 2022, but in theory nothing is 
 
 This also requires Qt 6 to be installed with the appropriate environment variables set. Only Qt 6.6.3 has been tested.
 
+### Linux build
+
+Install the build dependencies first:
+
+* Debian/Ubuntu: `sudo apt install cmake g++ make qt6-base-dev`
+* Arch: `sudo pacman -S cmake base-devel qt6-base`
+
+Then run CMake:
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
+```
+
+The native executable is written to `./build/YAP`.
+
 ## Todo
 In no particular order:
 * Support other bundle variants

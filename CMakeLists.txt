@@ -1,4 +1,9 @@
 cmake_minimum_required(VERSION 3.14)
+# CMake 4 removed compatibility with cmake_minimum_required(VERSION < 3.5)
+# used by bundled dependencies such as yaml-cpp.
+if(CMAKE_VERSION VERSION_GREATER_EQUAL "4.0")
+	set(CMAKE_POLICY_VERSION_MINIMUM 3.5 CACHE STRING "" FORCE)
+endif()
 project(YAP CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
@@ -24,19 +29,19 @@ find_package(Qt6 COMPONENTS Core REQUIRED)
 
 # argparse
 add_subdirectory(external/argparse "${CMAKE_CURRENT_BINARY_DIR}/external/argparse" EXCLUDE_FROM_ALL)
-target_include_directories(YAP PRIVATE ${ROOT}\\external\\argparse "${CMAKE_CURRENT_BINARY_DIR}/external/argparse")
+target_include_directories(YAP PRIVATE "${ROOT}/external/argparse" "${CMAKE_CURRENT_BINARY_DIR}/external/argparse")
 
 # GameDataStream
 add_subdirectory(external/GameDataStream "${CMAKE_CURRENT_BINARY_DIR}/external/GameDataStream" EXCLUDE_FROM_ALL)
-target_include_directories(YAP PRIVATE ${ROOT}\\external\\GameDataStream "${CMAKE_CURRENT_BINARY_DIR}/external/GameDataStream")
+target_include_directories(YAP PRIVATE "${ROOT}/external/GameDataStream")
 
 # libdeflate
 add_subdirectory(external/libdeflate "${CMAKE_CURRENT_BINARY_DIR}/external/libdeflate" EXCLUDE_FROM_ALL)
-target_include_directories(YAP PRIVATE ${ROOT}\\external\\libdeflate "${CMAKE_CURRENT_BINARY_DIR}/external/libdeflate")
+target_include_directories(YAP PRIVATE "${ROOT}/external/libdeflate")
 
 # yaml-cpp
 add_subdirectory(external/yaml-cpp "${CMAKE_CURRENT_BINARY_DIR}/external/yaml-cpp" EXCLUDE_FROM_ALL)
-target_include_directories(YAP PRIVATE ${ROOT}\\external\\yaml-cpp "${CMAKE_CURRENT_BINARY_DIR}/external/yaml-cpp")
+target_include_directories(YAP PRIVATE "${ROOT}/external/yaml-cpp")
 
 # YAP includes
 target_include_directories(YAP PRIVATE "${ROOT}/include")
